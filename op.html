@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hello calculator is good calculate is best in hlo</title>
+    <style>
+        body { background-color: #000000; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: Arial, sans-serif; }
+        .calculator { width: 320px; background-color: #000; padding: 20px; border-radius: 20px; }
+        #display { width: 500%; height: 100px; background: none; border: none; color: white; text-align: right; font-size: 60px; margin-bottom: 10px; outline: none; }
+        .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        button { height: 70px; width: 70px; border-radius: 50%; border: none; font-size: 24px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-gray { background-color: #a5a5a5; color: rgb(0, 0, 0); }
+        .btn-dark { background-color: #333333; color: rgb(255, 255, 255); }
+        .btn-orange { background-color: #0aff3b; color: rgb(255, 255, 255); }
+        button:active { opacity: 0.7; }
+        .zero { grid-column: span 2; width: 155px; border-radius: 35px; text-align: left; padding-left: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" disabled value="0">
+    <div class="buttons">
+        <button class="btn-gray" onclick="clearDisplay()">AC</button>
+        <button class="btn-gray" onclick="deleteLast()">C</button>
+        <button class="btn-gray" onclick="appendValue('%')">%</button>
+        <button class="btn-orange" onclick="appendValue('/')">÷</button>
+        
+        <button class="btn-dark" onclick="appendValue('7')">7</button>
+        <button class="btn-dark" onclick="appendValue('8')">8</button>
+        <button class="btn-dark" onclick="appendValue('9')">9</button>
+        <button class="btn-orange" onclick="appendValue('*')">×</button>
+        
+        <button class="btn-dark" onclick="appendValue('4')">4</button>
+        <button class="btn-dark" onclick="appendValue('5')">5</button>
+        <button class="btn-dark" onclick="appendValue('6')">6</button>
+        <button class="btn-orange" onclick="appendValue('-')">−</button>
+        
+        <button class="btn-dark" onclick="appendValue('1')">1</button>
+        <button class="btn-dark" onclick="appendValue('2')">2</button>
+        <button class="btn-dark" onclick="appendValue('3')">3</button>
+        <button class="btn-orange" onclick="appendValue('+')">+</button>
+        
+        <button class="btn-dark zero" onclick="appendValue('0')">0</button>
+        <button class="btn-dark" onclick="appendValue('.')">.</button>
+        <button class="btn-orange" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById('display');
+
+    function appendValue(value) {
+        if (display.value === "0" && value !== ".") {
+            display.value = value;
+        } else {
+            display.value += value;
+        }
+    }
+
+    function clearDisplay() {
+        display.value = "0";
+    }
+
+    function deleteLast() {
+        display.value = display.value.slice(0, -1);
+        if (display.value === "") display.value = "0";
+    }
+
+    function calculate() {
+        try {
+            // Eval function math solve kar deta hai
+            display.value = eval(display.value);
+        } catch (e) {
+            display.value = "Error";
+            setTimeout(clearDisplay, 1500);
+        }
+    }
+</script>
+
+</body>
+</html>
